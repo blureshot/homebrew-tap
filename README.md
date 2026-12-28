@@ -18,6 +18,10 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [photo-print-crop-megapixel-calc](https://github.com/blureshot/photo-print-crop-megapixel-calc) | `photo-calc` | crop to a paper size, effective PPI, largest print at 300/240/150 PPI, scan DPI for old prints, viewing distance | [page](https://blureshot.github.io/photo-print-crop-megapixel-calc/) | [EraPic](https://erapic.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [ai-crawler-robots-llms-linter](https://github.com/blureshot/ai-crawler-robots-llms-linter) | `ai-lint` | robots.txt check for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and CCBot (RFC 9309 matching), llms.txt structure lint | [page](https://blureshot.github.io/ai-crawler-robots-llms-linter/) | [Abygen](https://abygen.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [astro-aspect-angle-calc](https://github.com/blureshot/astro-aspect-angle-calc) | `aspect-calc` | ecliptic longitude, DMS and zodiac notation converter, aspects with editable orbs, applying or separating | [page](https://blureshot.github.io/astro-aspect-angle-calc/) | [NatalChat](https://natalchat.com/en/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [foreclosure-auction-bid-calc](https://github.com/blureshot/foreclosure-auction-bid-calc) | `auction-bid` | maximum bid for a target profit (share of ARV, ROI on cash in or a fixed amount), break-even bid, 70% rule, profit and ROI at bids around the maximum | [page](https://blureshot.github.io/foreclosure-auction-bid-calc/) | [CourtEquity](https://courtequity.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [local-seo-grid-radius-calc](https://github.com/blureshot/local-seo-grid-radius-calc) | `geo-grid` | evenly spaced grid of coordinates around a center point (2x2 to 25x25, km or miles, square or circle), CSV or GeoJSON | [page](https://blureshot.github.io/local-seo-grid-radius-calc/) | [EasyMapLeads](https://easymapleads.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [bpm-delay-reverb-calc](https://github.com/blureshot/bpm-delay-reverb-calc) | `bpm-ms` | BPM to delay times in ms (straight, dotted, triplet), LFO rates in Hz, reverb pre-delay and decay, delays in samples, BPM from a delay time | [page](https://blureshot.github.io/bpm-delay-reverb-calc/) | [WavStock](https://wavstock.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [vps-cost-per-spec-compare](https://github.com/blureshot/vps-cost-per-spec-compare) | `vps-compare` | VPS and server plans from a CSV priced per month, per vCPU, per GB of RAM, per 100 GB of disk and per TB of traffic, first year with setup fee; text, Markdown, CSV or JSON | [page](https://blureshot.github.io/vps-cost-per-spec-compare/) | [Valebyte](https://valebyte.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -37,13 +41,24 @@ Separation 90°00'00" (90.0000)  Midpoint 25°00'00" Taurus
 Aspect: square 90°, off by 0°00' of 7° orb
 
 $ ai-lint robots robots.txt --path /docs/
+
+$ auction-bid --arv 200000 --repairs 30000 --target fixed:20000 --taxes 0 --closing 0 --months 0 --selling 0 --transfer 0
+ARV $200,000, repairs $30,000, target $20,000 profit
+Max bid          $150,000
+
+$ bpm-ms 120 | sed -n 6p
+1/4      500.0 ms      750.0 ms      333.3 ms
+
+$ geo-grid 40.7128,-74.0060 --size 5 --radius 2 --format csv > grid.csv
+
+$ vps-compare plans.csv --sort perGbRam --format md
 ```
 
 Run `<command> --help` for every option.
 
 ## How the formulae are built
 
-Each formula downloads the `v1.0.0` source tarball from the tool's own repository, checks its sha256, copies the files to `libexec` and puts a wrapper in `bin` that runs the script with Homebrew's `node`. Nothing is fetched at run time.
+Each formula downloads a tagged release tarball (`v1.0.0` or `v1.1.0`) from the tool's own repository, checks its sha256, copies the files to `libexec` and puts a wrapper in `bin` that runs the script with Homebrew's `node`. Nothing is fetched at run time.
 
 CI (`.github/workflows/ci.yml`) checks Ruby syntax, downloads every tarball and compares its sha256, then runs `brew install` and `brew test` for each formula on macOS.
 
