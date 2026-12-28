@@ -1,0 +1,40 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ruby syntax
+        run: for f in Formula/*.rb; do ruby -c "$f"; done
+      - name: Tarball URL and sha256
+        run: |
+          set -e
+          for f in Formula/*.rb; do
+            url=$(sed -n 's/^  url "\(.*\)"$/\1/p' "$f")
+            want=$(sed -n 's/^  sha256 "\(.*\)"$/\1/p' "$f")
+            got=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+            echo "$f $got"
+            test "$got" = "$want"
+          done
+  install:
+    needs: check
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: brew install and brew test
+        run: |
+          set -e
+          tap=$(brew --repository blureshot/tap)
+          ls "$tap/Formula"
+          for f in "$tap"/Formula/*.rb; do
+            name=$(basename "$f" .rb)
+            brew install "blureshot/tap/$name"
+            brew test "blureshot/tap/$name"
+          done
