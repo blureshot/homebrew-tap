@@ -22,6 +22,10 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [local-seo-grid-radius-calc](https://github.com/blureshot/local-seo-grid-radius-calc) | `geo-grid` | evenly spaced grid of coordinates around a center point (2x2 to 25x25, km or miles, square or circle), CSV or GeoJSON | [page](https://blureshot.github.io/local-seo-grid-radius-calc/) | [EasyMapLeads](https://easymapleads.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [bpm-delay-reverb-calc](https://github.com/blureshot/bpm-delay-reverb-calc) | `bpm-ms` | BPM to delay times in ms (straight, dotted, triplet), LFO rates in Hz, reverb pre-delay and decay, delays in samples, BPM from a delay time | [page](https://blureshot.github.io/bpm-delay-reverb-calc/) | [WavStock](https://wavstock.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [vps-cost-per-spec-compare](https://github.com/blureshot/vps-cost-per-spec-compare) | `vps-compare` | VPS and server plans from a CSV priced per month, per vCPU, per GB of RAM, per 100 GB of disk and per TB of traffic, first year with setup fee; text, Markdown, CSV or JSON | [page](https://blureshot.github.io/vps-cost-per-spec-compare/) | [Valebyte](https://valebyte.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [photo-scan-dpi-print-calc](https://github.com/blureshot/photo-scan-dpi-print-calc) | `scan-dpi` | scan DPI for prints, film and instant photos: pixels, print size at 300/240/150 PPI, TIFF and JPEG size, DPI needed for a target print | [page](https://blureshot.github.io/photo-scan-dpi-print-calc/) | [EraPic](https://erapic.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [audio-size-lufs-calc](https://github.com/blureshot/audio-size-lufs-calc) | `audio-calc` | WAV, AIFF, FLAC and MP3/AAC file size for a duration, how much audio fits in a size, gain and limiting to reach YouTube, Spotify, Apple Podcasts, EBU R128 and ATSC A/85 loudness | [page](https://blureshot.github.io/audio-size-lufs-calc/) | [WavStock](https://wavstock.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [julian-day-ephemeris-calc](https://github.com/blureshot/julian-day-ephemeris-calc) | `julian-day` | Julian Day and MJD from a UTC date and back, Greenwich and local sidereal time, Sun right ascension, declination and altitude (Meeus formulas) | [page](https://blureshot.github.io/julian-day-ephemeris-calc/) | [NatalChat](https://natalchat.com/en/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [text-readability-burstiness-lab](https://github.com/blureshot/text-readability-burstiness-lab) | `text-lab` | Flesch Reading Ease, Flesch-Kincaid Grade, sentence-length spread and burstiness, TTR and MATTR, repeated phrases; style statistics, not an AI detector | [page](https://blureshot.github.io/text-readability-burstiness-lab/) | [aintAI](https://aintai.io/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -52,6 +56,17 @@ $ bpm-ms 120 | sed -n 6p
 $ geo-grid 40.7128,-74.0060 --size 5 --radius 2 --format csv > grid.csv
 
 $ vps-compare plans.csv --sort perGbRam --format md
+
+$ scan-dpi 4x6 --dpi 600 | sed -n 3p
+Pixels: 2,400 x 3,600 (8.6 MP)
+
+$ audio-calc fit 100 --kbps 320
+100 MB holds 41:40 of 320 kbps
+
+$ julian-day 2000-01-01T12:00 | sed -n 3p
+Julian Day (JD): 2451545.000000
+
+$ text-lab draft.txt --md > report.md
 ```
 
 Run `<command> --help` for every option.
