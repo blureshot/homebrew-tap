@@ -2,7 +2,7 @@ class ForeclosureAuctionBidCalc < Formula
   desc "Maximum bid, break-even bid and ROI calculator for foreclosure auctions"
   homepage "https://github.com/blureshot/foreclosure-auction-bid-calc"
   url "https://github.com/blureshot/foreclosure-auction-bid-calc/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "221af25a212c633334211c5bb9f332265d0d74ea886a3a9106cc4a246fd623ef"
+  sha256 "b0b886b7c1d2bfd5a53cdc2072711e42145977eef54c6ae7018cdd8924f4faf3"
   license "MIT"
 
   depends_on "node"

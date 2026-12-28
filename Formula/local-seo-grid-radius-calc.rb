@@ -2,7 +2,7 @@ class LocalSeoGridRadiusCalc < Formula
   desc "Coordinate grid around a center point for local rank tracking"
   homepage "https://github.com/blureshot/local-seo-grid-radius-calc"
   url "https://github.com/blureshot/local-seo-grid-radius-calc/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "d3bbdbe074db70553ae8e89688c8bcd2cb87fe01045686bfe77e18421101ac57"
+  sha256 "51b29a460f7f1858bf560f34a564ccd06eef667dafb8798e3634115857da5d7e"
   license "MIT"
 
   depends_on "node"
