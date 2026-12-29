@@ -52,6 +52,9 @@ jobs:
           ls "$tap/Formula"
           if [ "${{ matrix.deps }}" = setup-node ]; then
             node --version
+            # brew points shebangs at $(brew --prefix)/opt/node/bin/node
+            mkdir -p "$(brew --prefix)/opt/node/bin"
+            ln -sf "$(command -v node)" "$(brew --prefix)/opt/node/bin/node"
             flags=--ignore-dependencies
           else
             brew install node
