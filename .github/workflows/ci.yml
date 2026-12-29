@@ -28,6 +28,7 @@ jobs:
         include:
           # Intel macOS is Homebrew Tier 3: no bottles, node would build from
           # source for hours. Use the official node build and skip that dependency.
+          # arm64 macOS runners were not assigned to this repo (queued 15 min, then cancelled).
           - os: macos-15-intel
             deps: setup-node
           # Linux runner: full brew install, node comes as a Homebrew bottle.
@@ -59,5 +60,15 @@ jobs:
           for f in "$tap"/Formula/*.rb; do
             name=$(basename "$f" .rb)
             brew install $flags "blureshot/tap/$name"
-            brew test "blureshot/tap/$name"
+            if [ -n "$flags" ]; then
+              # brew test refuses to run with skipped dependencies, so run
+              # every installed command instead; brew test runs on Linux.
+              for b in "$(brew --prefix "blureshot/tap/$name")"/bin/*; do
+                "$b" --help > /tmp/out.txt
+                test -s /tmp/out.txt
+                echo "ok $b"
+              done
+            else
+              brew test "blureshot/tap/$name"
+            fi
           done
