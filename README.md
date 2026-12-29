@@ -34,6 +34,9 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [http-security-headers-grader](https://github.com/blureshot/http-security-headers-grader) | `sec-headers` | grades pasted response headers A to F: HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, with fixes; `--fail-under` for CI; makes no requests | [page](https://blureshot.github.io/http-security-headers-grader/) | [Secably](https://secably.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [tld-domain-list-stats-calc](https://github.com/blureshot/tld-domain-list-stats-calc) | `tld-stats` | cleans a list of domains, URLs or emails, removes duplicates, finds the registrable domain (eTLD+1) and subdomains, groups by TLD, CSV export | [page](https://blureshot.github.io/tld-domain-list-stats-calc/) | [WebTrackly](https://webtrackly.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [us-npi-luhn-taxonomy-calc](https://github.com/blureshot/us-npi-luhn-taxonomy-calc) | `npi-calc` | US NPI format check: 10 digits, Luhn check digit with the 80840 prefix and its steps, check digit for 9 digits, CSV batch check with duplicates, Type 1 / Type 2 and taxonomy code format | [page](https://blureshot.github.io/us-npi-luhn-taxonomy-calc/) | [NPIPulse](https://npipulse.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [spf-dmarc-txt-record-calc](https://github.com/blureshot/spf-dmarc-txt-record-calc) | `dmarc-calc` | SPF and DMARC TXT record builder and checker: counts DNS lookups against the limit of 10, validates ip4/ip6 and DMARC tags (v, p, sp, pct, rua), splits long TXT values into 255-byte strings; makes no DNS queries | [page](https://blureshot.github.io/spf-dmarc-txt-record-calc/) | [Bulko](https://bulko.io/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [email-list-syntax-dedup-calc](https://github.com/blureshot/email-list-syntax-dedup-calc) | `email-dedup` | offline email list cleaner: syntax check, duplicates after trimming and lowercasing, role addresses (info@, admin@, support@), domain typo hints (gmial.com to gmail.com), clean CSV; no SMTP | [page](https://blureshot.github.io/email-list-syntax-dedup-calc/) | [VeriBulk](https://veribulk.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [bank-csv-reconcile-calc](https://github.com/blureshot/bank-csv-reconcile-calc) | `bank-reconcile` | bank statement CSV reconciliation: DD/MM vs MM/DD dates, decimal comma or point, opening + credits - debits = closing, running balance check, duplicate transactions, normalized CSV | [page](https://blureshot.github.io/bank-csv-reconcile-calc/) | [BiizTools](https://biiztools.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -98,6 +101,14 @@ $ tld-stats urls.txt --summary-csv > tld_summary.csv
 
 $ npi-calc 1234567890 | head -1
 1234567890  invalid: check digit should be 3, got 0
+
+$ dmarc-calc spf "v=spf1 mx include:_spf.example.net ip4:192.0.2.0/24 ~all" --nested _spf.example.net=3 | head -1
+Lookups: 5 of 10 (2 in this record + 3 nested), 56 bytes
+
+$ echo 'Jane <jane@example.com>, bob@gmial.com; bob@gmail.com' | email-dedup - --fix-typos | head -1
+checked 3, valid 2, invalid 0, duplicates 1, role 0, possible typos 1, kept 2
+
+$ bank-reconcile statement.csv --opening 1,000.00 --closing 2,917.36
 ```
 
 Run `<command> --help` for every option.
