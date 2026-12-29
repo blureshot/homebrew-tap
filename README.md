@@ -128,7 +128,7 @@ Run `<command> --help` for every option.
 
 ## How the formulae are built
 
-Each formula downloads a tagged release tarball (`v1.0.0` or `v1.1.0`) from the tool's own repository, checks its sha256, copies the files to `libexec` and puts a wrapper in `bin` that runs the script with Homebrew's `node`. Nothing is fetched at run time.
+Each formula downloads a tagged release tarball (`v1.0.0`, `v1.1.0` or `v1.2.0`) from the tool's own repository, checks its sha256, copies the files to `libexec` and puts a wrapper in `bin` that runs the script with Homebrew's `node`. Nothing is fetched at run time.
 
 CI (`.github/workflows/ci.yml`) checks Ruby syntax, downloads every tarball and compares its sha256, then runs `brew install` and `brew test` for each formula on Linux and `--help` of every command on Intel macOS.
 

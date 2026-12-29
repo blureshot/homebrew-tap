@@ -1,8 +1,8 @@
 class AudioSizeLufsCalc < Formula
   desc "Audio file size (WAV, AIFF, FLAC, MP3, AAC) and LUFS headroom calculator"
   homepage "https://github.com/blureshot/audio-size-lufs-calc"
-  url "https://github.com/blureshot/audio-size-lufs-calc/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "fe91dde50cf8900159032e2a4b83bfe135124367dce41ef64e557edcb9cddee6"
+  url "https://github.com/blureshot/audio-size-lufs-calc/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "25d36912b41c277e57c38a81cb0179d9f832eaf6351971783a3d5aa0fb27f0a1"
   license "MIT"
 
   depends_on "node"
@@ -15,5 +15,6 @@ class AudioSizeLufsCalc < Formula
   test do
     output = shell_output("#{bin}/audio-calc fit 100 --kbps 320")
     assert_match "100 MB holds 41:40 of 320 kbps", output
+    assert_match "YouTube", pipe_output(bin/"audio-calc", "size 60\nloudness -9.5 -0.3\n")
   end
 end

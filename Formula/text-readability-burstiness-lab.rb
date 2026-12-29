@@ -1,8 +1,8 @@
 class TextReadabilityBurstinessLab < Formula
   desc "Readability, sentence-length burstiness and vocabulary statistics for text"
   homepage "https://github.com/blureshot/text-readability-burstiness-lab"
-  url "https://github.com/blureshot/text-readability-burstiness-lab/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "0692db74a4eb9da1bd105a982a32b9dddb29573caad031a35005bf6907d83c75"
+  url "https://github.com/blureshot/text-readability-burstiness-lab/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "187023483166d8936db28f524c127c302d167dfab44b951b2cebe8320cc3683d"
   license "MIT"
 
   depends_on "node"
@@ -16,5 +16,6 @@ class TextReadabilityBurstinessLab < Formula
     text = "The cat sat on the mat. It was a sunny day and the cat was very happy about it. Then it slept."
     output = pipe_output("#{bin}/text-lab -", text)
     assert_match "Words 22, sentences 3", output
+    assert_match "Words 22, sentences 3", pipe_output(bin/"text-lab", text)
   end
 end
