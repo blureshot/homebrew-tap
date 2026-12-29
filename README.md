@@ -40,6 +40,9 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [uptime-sla-downtime-calc](https://github.com/blureshot/uptime-sla-downtime-calc) | `sla-calc` | allowed downtime per day, week, month, quarter and year for an SLA, uptime from downtime, composite SLA in series or parallel, uptime, MTTR, MTBF and error budget from an incident log with overlaps merged | [page](https://blureshot.github.io/uptime-sla-downtime-calc/) | [Uppinger](https://uppinger.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [cidr-ip-range-calc](https://github.com/blureshot/cidr-ip-range-calc) | `cidr-calc` | IPv4 and IPv6 subnet details (network, broadcast, hosts, netmask, wildcard, type), range to CIDR list, merge and dedupe IP lists with exclusions, contains, split; no DNS, no scanning | [page](https://blureshot.github.io/cidr-ip-range-calc/) | [ScanSearch](https://scansearch.net/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [html-tech-stack-detect](https://github.com/blureshot/html-tech-stack-detect) | `tech-detect` | names the CMS, ecommerce platform, JS frameworks, analytics and ad tags, chat widgets, payments, CDN, server and hosting from saved HTML and headers (`curl -si`), with versions and evidence; fetches nothing | [page](https://blureshot.github.io/html-tech-stack-detect/) | [Zondex](https://zondex.io/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [server-bandwidth-raid-calc](https://github.com/blureshot/server-bandwidth-raid-calc) | `bw-raid-calc` | port speed or Mbps to TB per month and back, 95th percentile billing from 5-minute samples with commit and overage, RAID 0/1/5/6/10 usable space, fault tolerance and write penalty | [page](https://blureshot.github.io/server-bandwidth-raid-calc/) | [Valebyte](https://valebyte.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [foreclosure-surplus-funds-calc](https://github.com/blureshot/foreclosure-surplus-funds-calc) | `surplus-calc` | foreclosure and sheriff sale proceeds waterfall by lien position (pro rata for equal positions, per diem interest), surplus funds left for the former owner, break-even sale price and the bid needed to clear each lien | [page](https://blureshot.github.io/foreclosure-surplus-funds-calc/) | [CourtEquity](https://courtequity.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [lead-csv-radius-filter](https://github.com/blureshot/lead-csv-radius-filter) | `radius-filter` | keeps the rows of a lead CSV within a radius of a point (m, km, mi, ft), adds distance and bearing, nearest first, drops near-duplicate businesses, `--limit` for the N nearest | [page](https://blureshot.github.io/lead-csv-radius-filter/) | [EasyMapLeads](https://easymapleads.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -122,6 +125,15 @@ $ cidr-calc range 10.0.0.5 10.0.0.11
 10.0.0.8/30
 
 $ curl -siL https://example.com/ | tech-detect - --csv > stack.csv
+
+$ bw-raid-calc raid 5 4x8TB | sed -n 2p
+Usable     24 TB (21.83 TiB), 75% of raw 32 TB
+
+$ printf 'Bank,1,600\nHOA,2,300\n' | surplus-calc - --sale 1000 | tail -2
+Surplus funds   $100.00 (excess proceeds the former owner can claim)
+Break-even sale $900.00 pays every claim in full
+
+$ radius-filter leads.csv --center 40.7178,-74.0431 --radius 5mi --dedupe 50m > nearby.csv
 ```
 
 Run `<command> --help` for every option.
