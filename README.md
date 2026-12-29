@@ -37,6 +37,9 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [spf-dmarc-txt-record-calc](https://github.com/blureshot/spf-dmarc-txt-record-calc) | `dmarc-calc` | SPF and DMARC TXT record builder and checker: counts DNS lookups against the limit of 10, validates ip4/ip6 and DMARC tags (v, p, sp, pct, rua), splits long TXT values into 255-byte strings; makes no DNS queries | [page](https://blureshot.github.io/spf-dmarc-txt-record-calc/) | [Bulko](https://bulko.io/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [email-list-syntax-dedup-calc](https://github.com/blureshot/email-list-syntax-dedup-calc) | `email-dedup` | offline email list cleaner: syntax check, duplicates after trimming and lowercasing, role addresses (info@, admin@, support@), domain typo hints (gmial.com to gmail.com), clean CSV; no SMTP | [page](https://blureshot.github.io/email-list-syntax-dedup-calc/) | [VeriBulk](https://veribulk.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [bank-csv-reconcile-calc](https://github.com/blureshot/bank-csv-reconcile-calc) | `bank-reconcile` | bank statement CSV reconciliation: DD/MM vs MM/DD dates, decimal comma or point, opening + credits - debits = closing, running balance check, duplicate transactions, normalized CSV | [page](https://blureshot.github.io/bank-csv-reconcile-calc/) | [BiizTools](https://biiztools.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [uptime-sla-downtime-calc](https://github.com/blureshot/uptime-sla-downtime-calc) | `sla-calc` | allowed downtime per day, week, month, quarter and year for an SLA, uptime from downtime, composite SLA in series or parallel, uptime, MTTR, MTBF and error budget from an incident log with overlaps merged | [page](https://blureshot.github.io/uptime-sla-downtime-calc/) | [Uppinger](https://uppinger.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [cidr-ip-range-calc](https://github.com/blureshot/cidr-ip-range-calc) | `cidr-calc` | IPv4 and IPv6 subnet details (network, broadcast, hosts, netmask, wildcard, type), range to CIDR list, merge and dedupe IP lists with exclusions, contains, split; no DNS, no scanning | [page](https://blureshot.github.io/cidr-ip-range-calc/) | [ScanSearch](https://scansearch.net/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [html-tech-stack-detect](https://github.com/blureshot/html-tech-stack-detect) | `tech-detect` | names the CMS, ecommerce platform, JS frameworks, analytics and ad tags, chat widgets, payments, CDN, server and hosting from saved HTML and headers (`curl -si`), with versions and evidence; fetches nothing | [page](https://blureshot.github.io/html-tech-stack-detect/) | [Zondex](https://zondex.io/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -109,6 +112,16 @@ $ echo 'Jane <jane@example.com>, bob@gmial.com; bob@gmail.com' | email-dedup - -
 checked 3, valid 2, invalid 0, duplicates 1, role 0, possible typos 1, kept 2
 
 $ bank-reconcile statement.csv --opening 1,000.00 --closing 2,917.36
+
+$ sla-calc sla 99.9 | sed -n 2p
+99.9%  3      1m 26s   10m 5s    43m 50s    2h 11m 29s   8h 45m 57s
+
+$ cidr-calc range 10.0.0.5 10.0.0.11
+10.0.0.5/32
+10.0.0.6/31
+10.0.0.8/30
+
+$ curl -siL https://example.com/ | tech-detect - --csv > stack.csv
 ```
 
 Run `<command> --help` for every option.
