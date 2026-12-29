@@ -13,9 +13,10 @@ class EmailListSyntaxDedupCalc < Formula
   end
 
   test do
-    output = pipe_output("#{bin}/email-dedup - --fix-typos", "Jane <jane@example.com>, bob@gmial.com; bob@gmail.com\n")
-    assert_match "checked 3, valid 2, invalid 0, duplicates 1", output
-    assert_match "typo fixed: gmial.com -> gmail.com", output
-    assert_match "bob@gmail.com", output
+    input = "Jane <jane@example.com>, bob@gmial.com; bob@gmail.com\n"
+    assert_equal "email\njane@example.com\nbob@gmail.com\n", pipe_output("#{bin}/email-dedup - --fix-typos 2>/dev/null", input)
+    report = pipe_output("#{bin}/email-dedup - --fix-typos 2>&1 >/dev/null", input)
+    assert_match "checked 3, valid 2, invalid 0, duplicates 1", report
+    assert_match "typo fixed: gmial.com -> gmail.com", report
   end
 end
