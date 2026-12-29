@@ -22,21 +22,42 @@ jobs:
           done
   install:
     needs: check
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Intel macOS is Homebrew Tier 3: no bottles, node would build from
+          # source for hours. Use the official node build and skip that dependency.
+          - os: macos-15-intel
+            deps: setup-node
+          # Linux runner: full brew install, node comes as a Homebrew bottle.
+          - os: ubuntu-latest
+            deps: brew
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
+      - if: matrix.deps == 'setup-node'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: brew install and brew test
         run: |
           set -e
           tap=$(brew --repository blureshot/tap)
           ls "$tap/Formula"
-          brew install node
+          if [ "${{ matrix.deps }}" = setup-node ]; then
+            node --version
+            flags=--ignore-dependencies
+          else
+            brew install node
+            flags=
+          fi
           for f in "$tap"/Formula/*.rb; do
             name=$(basename "$f" .rb)
-            brew install "blureshot/tap/$name"
+            brew install $flags "blureshot/tap/$name"
             brew test "blureshot/tap/$name"
           done
