@@ -29,6 +29,11 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [osha-trir-dart-rate-calc](https://github.com/blureshot/osha-trir-dart-rate-calc) | `osha-rate` | TRIR, DART, LTIR and Severity Rate from OSHA 300A cases and hours (cases x 200,000 / hours), hours estimated from employees, comparison with BLS industry averages, largest case count for a target TRIR | [page](https://blureshot.github.io/osha-trir-dart-rate-calc/) | [OSHAVerify](https://oshaverify.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [fmcsa-hos-compliance-calc](https://github.com/blureshot/fmcsa-hos-compliance-calc) | `hos-calc` | FMCSA Hours of Service for property-carrying drivers: 11-hour driving limit, 14-hour window, 30-minute break, 60/7 and 70/8, 34-hour restart, adverse conditions; hours left and next mandatory stop | [page](https://blureshot.github.io/fmcsa-hos-compliance-calc/) | [USDOTRadar](https://usdotradar.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [cage-uei-format-lint](https://github.com/blureshot/cage-uei-format-lint) | `cage-lint` | format check for CAGE (5), SAM.gov UEI (12, no I or O), DUNS (9) and NAICS (6) codes, CSV batch lint with duplicate detection | [page](https://blureshot.github.io/cage-uei-format-lint/) | [CAGELookup](https://cagelookup.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [building-permit-fee-scope-calc](https://github.com/blureshot/building-permit-fee-scope-calc) | `permit-calc` | building permit fee from valuation or area x cost per sq ft, plan review, trade permits, review time and inspection checklist; the fee schedule is an editable example, not a city tariff | [page](https://blureshot.github.io/building-permit-fee-scope-calc/) | [SubPermits](https://subpermits.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [css-paged-media-print-calc](https://github.com/blureshot/css-paged-media-print-calc) | `print-calc` | CSS `@page` sizes (A3 to A6, Letter, Legal, Tabloid, custom), margins, bleed, content box, mm / in / pt / px and device pixels at 96 to 300 DPI, ready `@page` CSS | [page](https://blureshot.github.io/css-paged-media-print-calc/) | [PDFGeny](https://pdfgeny.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [http-security-headers-grader](https://github.com/blureshot/http-security-headers-grader) | `sec-headers` | grades pasted response headers A to F: HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, with fixes; `--fail-under` for CI; makes no requests | [page](https://blureshot.github.io/http-security-headers-grader/) | [Secably](https://secably.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [tld-domain-list-stats-calc](https://github.com/blureshot/tld-domain-list-stats-calc) | `tld-stats` | cleans a list of domains, URLs or emails, removes duplicates, finds the registrable domain (eTLD+1) and subdomains, groups by TLD, CSV export | [page](https://blureshot.github.io/tld-domain-list-stats-calc/) | [WebTrackly](https://webtrackly.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [us-npi-luhn-taxonomy-calc](https://github.com/blureshot/us-npi-luhn-taxonomy-calc) | `npi-calc` | US NPI format check: 10 digits, Luhn check digit with the 80840 prefix and its steps, check digit for 9 digits, CSV batch check with duplicates, Type 1 / Type 2 and taxonomy code format | [page](https://blureshot.github.io/us-npi-luhn-taxonomy-calc/) | [NPIPulse](https://npipulse.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -79,6 +84,20 @@ Can still drive today: 3h 30m (limited by cycle)
 Next mandatory stop in: 2h 00m (break)
 
 $ cage-lint vendors.csv --quiet
+
+$ permit-calc --area 2000 --cost 150 --trades electrical,plumbing,mechanical | tail -2
+  Estimated total                        $4,523.15
+Review 15 business days + 12 inspections x 2 = 39 business days (not counting construction or resubmittals)
+
+$ print-calc --size A4 --margin "20mm 15mm" --bleed 3mm | sed -n 3p
+Content:  180 x 257 mm (margins 20 / 15 / 20 / 15 mm)
+
+$ curl -sI https://example.com | sec-headers --fail-under B
+
+$ tld-stats urls.txt --summary-csv > tld_summary.csv
+
+$ npi-calc 1234567890 | head -1
+1234567890  invalid: check digit should be 3, got 0
 ```
 
 Run `<command> --help` for every option.
