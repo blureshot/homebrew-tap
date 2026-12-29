@@ -26,6 +26,9 @@ Or install one tool directly: `brew install blureshot/tap/<formula>`. Homebrew p
 | [audio-size-lufs-calc](https://github.com/blureshot/audio-size-lufs-calc) | `audio-calc` | WAV, AIFF, FLAC and MP3/AAC file size for a duration, how much audio fits in a size, gain and limiting to reach YouTube, Spotify, Apple Podcasts, EBU R128 and ATSC A/85 loudness | [page](https://blureshot.github.io/audio-size-lufs-calc/) | [WavStock](https://wavstock.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [julian-day-ephemeris-calc](https://github.com/blureshot/julian-day-ephemeris-calc) | `julian-day` | Julian Day and MJD from a UTC date and back, Greenwich and local sidereal time, Sun right ascension, declination and altitude (Meeus formulas) | [page](https://blureshot.github.io/julian-day-ephemeris-calc/) | [NatalChat](https://natalchat.com/en/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 | [text-readability-burstiness-lab](https://github.com/blureshot/text-readability-burstiness-lab) | `text-lab` | Flesch Reading Ease, Flesch-Kincaid Grade, sentence-length spread and burstiness, TTR and MATTR, repeated phrases; style statistics, not an AI detector | [page](https://blureshot.github.io/text-readability-burstiness-lab/) | [aintAI](https://aintai.io/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [osha-trir-dart-rate-calc](https://github.com/blureshot/osha-trir-dart-rate-calc) | `osha-rate` | TRIR, DART, LTIR and Severity Rate from OSHA 300A cases and hours (cases x 200,000 / hours), hours estimated from employees, comparison with BLS industry averages, largest case count for a target TRIR | [page](https://blureshot.github.io/osha-trir-dart-rate-calc/) | [OSHAVerify](https://oshaverify.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [fmcsa-hos-compliance-calc](https://github.com/blureshot/fmcsa-hos-compliance-calc) | `hos-calc` | FMCSA Hours of Service for property-carrying drivers: 11-hour driving limit, 14-hour window, 30-minute break, 60/7 and 70/8, 34-hour restart, adverse conditions; hours left and next mandatory stop | [page](https://blureshot.github.io/fmcsa-hos-compliance-calc/) | [USDOTRadar](https://usdotradar.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
+| [cage-uei-format-lint](https://github.com/blureshot/cage-uei-format-lint) | `cage-lint` | format check for CAGE (5), SAM.gov UEI (12, no I or O), DUNS (9) and NAICS (6) codes, CSV batch lint with duplicate detection | [page](https://blureshot.github.io/cage-uei-format-lint/) | [CAGELookup](https://cagelookup.com/?utm_source=homebrew&utm_campaign=homebrew-tap) |
 
 ## Examples
 
@@ -67,6 +70,15 @@ $ julian-day 2000-01-01T12:00 | sed -n 3p
 Julian Day (JD): 2451545.000000
 
 $ text-lab draft.txt --md > report.md
+
+$ osha-rate --recordable 6 --hours 400000 | sed -n 2p
+TRIR 3.00  DART 0.00  LTIR 0.00  Severity 0.00
+
+$ hos-calc --drive 6 --window 8.5 --since-break 6 --days 8,9,7,10,8,9,7 | tail -2
+Can still drive today: 3h 30m (limited by cycle)
+Next mandatory stop in: 2h 00m (break)
+
+$ cage-lint vendors.csv --quiet
 ```
 
 Run `<command> --help` for every option.
@@ -75,7 +87,7 @@ Run `<command> --help` for every option.
 
 Each formula downloads a tagged release tarball (`v1.0.0` or `v1.1.0`) from the tool's own repository, checks its sha256, copies the files to `libexec` and puts a wrapper in `bin` that runs the script with Homebrew's `node`. Nothing is fetched at run time.
 
-CI (`.github/workflows/ci.yml`) checks Ruby syntax, downloads every tarball and compares its sha256, then runs `brew install` and `brew test` for each formula on macOS.
+CI (`.github/workflows/ci.yml`) checks Ruby syntax, downloads every tarball and compares its sha256, then runs `brew install` and `brew test` for each formula on Linux and `--help` of every command on Intel macOS.
 
 ## License
 
